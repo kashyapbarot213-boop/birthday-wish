@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love ❤️</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      min-height:100vh;
+      background: linear-gradient(135deg,#ff4e8a,#ff9ecb,#ffd6e8);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:420px;
+      background:rgba(255,255,255,0.18);
+      backdrop-filter: blur(14px);
+      border:1px solid rgba(255,255,255,0.3);
+      border-radius:28px;
+      padding:35px 25px;
+      text-align:center;
+      color:white;
+      box-shadow:0 10px 35px rgba(0,0,0,0.2);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);}
+      50%{transform:translateY(-10px);}
+      100%{transform:translateY(0px);}
+    }
+
+    .heart{
+      font-size:60px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.2);}
+      100%{transform:scale(1);}
+    }
+
+    h1{
+      margin-top:10px;
+      font-size:2rem;
+      font-weight:700;
+    }
+
+    .name{
+      color:#fff3b0;
+    }
+
+    p{
+      margin-top:18px;
+      line-height:1.7;
+      font-size:1rem;
+      font-weight:300;
+    }
+
+    .btn{
+      margin-top:28px;
+      background:white;
+      color:#ff4e8a;
+      border:none;
+      padding:14px 24px;
+      border-radius:40px;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+      box-shadow:0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      background:#fff0f6;
+    }
+
+    .footer{
+      margin-top:22px;
+      font-size:0.9rem;
+      opacity:0.9;
+    }
+
+    /* Floating hearts */
+    .hearts span{
+      position:absolute;
+      bottom:-50px;
+      color:rgba(255,255,255,0.7);
+      animation: rise 10s linear infinite;
+      font-size:20px;
+    }
+
+    @keyframes rise{
+      0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-120vh) scale(1.5);
+        opacity:0;
+      }
+    }
+
+    .hearts span:nth-child(1){left:10%; animation-duration:8s;}
+    .hearts span:nth-child(2){left:25%; animation-duration:10s;}
+    .hearts span:nth-child(3){left:40%; animation-duration:7s;}
+    .hearts span:nth-child(4){left:60%; animation-duration:11s;}
+    .hearts span:nth-child(5){left:75%; animation-duration:9s;}
+    .hearts span:nth-child(6){left:90%; animation-duration:12s;}
+
+    /* Mobile Friendly */
+    @media(max-width:480px){
+      h1{
+        font-size:1.7rem;
+      }
+
+      p{
+        font-size:0.95rem;
+      }
+
+      .card{
+        padding:28px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Hearts -->
+  <div class="hearts">
+    <span>❤️</span>
+    <span>💖</span>
+    <span>💕</span>
+    <span>💘</span>
+    <span>💗</span>
+    <span>💞</span>
+  </div>
+
+  <!-- Birthday Card -->
+  <div class="card">
+    <div class="heart">🎂❤️</div>
+
+    <h1>
+      Happy Birthday <br>
+      <span class="name">My Love</span>
+    </h1>
+
+    <p>
+      You are the most beautiful part of my life.
+      Every moment with you feels magical ✨ <br><br>
+      I wish you endless happiness, love, success,
+      and all the smiles in the world today and forever ❤️
+    </p>
+
+    <button class="btn" onclick="celebrate()">
+      Celebrate 🎉
+    </button>
+
+    <div class="footer">
+      Made with ❤️ just for you
+    </div>
+  </div>
+
+  <script>
+    // Auto confetti on load
+    window.onload = () => {
+      celebrate();
+    };
+
+    // Confetti Function
+    function celebrate() {
+      const duration = 3 * 1000;
+      const end = Date.now() + duration;
+
+      const colors = ['#ff4e8a', '#ffffff', '#ffd700', '#ff99cc'];
+
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 70,
+          origin: { x: 0 },
+          colors: colors
+        });
+
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 70,
+          origin: { x: 1 },
+          colors: colors
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+    }
+  </script>
+
+</body>
+</html>
